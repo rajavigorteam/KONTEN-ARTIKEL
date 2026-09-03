@@ -37,12 +37,12 @@ document.addEventListener("DOMContentLoaded", async function () {
             card.href = article.url || "#";
 
             card.innerHTML = `
-               <div class="thumb">
+               <div class="thumb" style="width:100%; height:130px; overflow:hidden;">
     <img
         src="${article.image || ''}"
         alt="${article.title || 'Artikel'}"
         loading="lazy"
-        style="width:100%; height:auto; display:block;"
+        style="width:100%; height:100%; display:block; object-fit:cover; object-position:center;"
     >
 </div>
 
