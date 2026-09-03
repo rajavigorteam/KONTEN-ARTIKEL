@@ -1,68 +1,67 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
-  const container = document.getElementById("related-content");
+    const container = document.getElementById("related-content");
 
-  if (!container) {
-    console.error("Element #related-content tidak ditemukan.");
-    return;
-  }
-
-  const dataURL =
-    "https://raw.githubusercontent.com/rajavigorteam/KONTEN-ARTIKEL/main/realted-content/data.json";
-
-  fetch(dataURL)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error("Gagal mengambil data.json: " + response.status);
-      }
-      return response.json();
-    })
-    .then(data => {
-
-      container.innerHTML = "";
-
-      if (!Array.isArray(data) || data.length === 0) {
-        container.innerHTML = "<p>Belum ada artikel.</p>";
+    if (!container) {
+        console.error("ID related-content tidak ditemukan.");
         return;
-      }
+    }
 
-      data.slice(0, 3).forEach(article => {
+    const dataURL =
+        "https://cdn.jsdelivr.net/gh/rajavigorteam/KONTEN-ARTIKEL@main/realted-content/data.json";
 
-        const card = document.createElement("a");
+    try {
 
-        card.className = "post-card";
-        card.href = article.url || "#";
+        const response = await fetch(dataURL);
 
-        card.innerHTML = `
-          <div class="thumb">
-            ${
-              article.image
-                ? `<img src="${article.image}" alt="${article.title || "Artikel"}" loading="lazy">`
-                : `<span>IMAGE</span>`
-            }
-          </div>
+        if (!response.ok) {
+            throw new Error("Data JSON gagal dimuat: " + response.status);
+        }
 
-          <div class="post-content">
-            <h3>${article.title || "Artikel"}</h3>
-            <p>${article.description || ""}</p>
-          </div>
+        const articles = await response.json();
+
+        console.log("Related Content:", articles);
+
+        container.innerHTML = "";
+
+        if (!Array.isArray(articles) || articles.length === 0) {
+            container.innerHTML = "<p>Belum ada artikel.</p>";
+            return;
+        }
+
+        articles.slice(0, 3).forEach(function (article) {
+
+            const card = document.createElement("a");
+
+            card.className = "post-card";
+            card.href = article.url || "#";
+
+            card.innerHTML = `
+                <div class="thumb">
+                    <img 
+                        src="${article.image || ""}" 
+                        alt="${article.title || "Artikel"}"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>${article.title || "Tanpa Judul"}</h3>
+
+                <p>${article.description || ""}</p>
+            `;
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Related Content Error:", error);
+
+        container.innerHTML = `
+            <p>Gagal memuat artikel.</p>
         `;
 
-        container.appendChild(card);
-
-      });
-
-    })
-    .catch(error => {
-
-      console.error("Related Content Error:", error);
-
-      container.innerHTML = `
-        <p style="color:#777;">
-          Konten artikel tidak dapat dimuat.
-        </p>
-      `;
-
-    });
+    }
 
 });
