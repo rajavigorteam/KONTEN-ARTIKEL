@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Artikel Pertama",
+    "description": "Deskripsi singkat artikel pertama.",
+    "url": "/artikel-pertama/",
+    "image": "https://domain.com/gambar1.jpg"
+  },
+  {
+    "title": "Artikel Kedua",
+    "description": "Deskripsi singkat artikel kedua.",
+    "url": "/artikel-kedua/",
+    "image": "https://domain.com/gambar2.jpg"
+  },
+  {
+    "title": "Artikel Ketiga",
+    "description": "Deskripsi singkat artikel ketiga.",
+    "url": "/artikel-ketiga/",
+    "image": "https://domain.com/gambar3.jpg"
+  }
+]
