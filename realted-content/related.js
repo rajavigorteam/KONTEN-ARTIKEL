@@ -37,13 +37,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             card.href = article.url || "#";
 
             card.innerHTML = `
-                <div class="thumb">
-                    <img 
-                        src="${article.image || ""}" 
-                        alt="${article.title || "Artikel"}"
-                        loading="lazy"
-                    >
-                </div>
+               <div class="thumb">
+    <img
+        src="${article.image || ''}"
+        alt="${article.title || 'Artikel'}"
+        loading="lazy"
+        style="width:100%; max-width:100%; height:auto; display:block;"
+    >
+</div>
 
                 <h3>${article.title || "Tanpa Judul"}</h3>
 
