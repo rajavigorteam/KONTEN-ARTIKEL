@@ -16,5 +16,11 @@
     "description": "Deskripsi singkat artikel ketiga.",
     "url": "/artikel-ketiga/",
     "image": "https://domain.com/gambar3.jpg"
+  },
+  {
+    "title": "Artikel Ketiga",
+    "description": "Deskripsi singkat artikel ketiga.",
+    "url": "/artikel-ketiga/",
+    "image": "https://domain.com/gambar3.jpg"
   }
 ]
