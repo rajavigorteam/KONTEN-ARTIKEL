@@ -1,39 +1,68 @@
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", function () {
+
   const container = document.getElementById("related-content");
 
-  try {
-    const response = await fetch(
-      "https://raw.githubusercontent.com/USERNAME/REPOSITORY/main/data.json"
-    );
+  if (!container) {
+    console.error("Element #related-content tidak ditemukan.");
+    return;
+  }
 
-    if (!response.ok) {
-      throw new Error("Gagal mengambil data");
-    }
+  const dataURL =
+    "https://raw.githubusercontent.com/rajavigorteam/KONTEN-ARTIKEL/main/realted-content/data.json";
 
-    const articles = await response.json();
+  fetch(dataURL)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data.json: " + response.status);
+      }
+      return response.json();
+    })
+    .then(data => {
 
-    container.innerHTML = "";
+      container.innerHTML = "";
 
-    articles.slice(0, 3).forEach(article => {
-      const card = document.createElement("a");
+      if (!Array.isArray(data) || data.length === 0) {
+        container.innerHTML = "<p>Belum ada artikel.</p>";
+        return;
+      }
 
-      card.className = "post-card";
-      card.href = article.url;
+      data.slice(0, 3).forEach(article => {
 
-      card.innerHTML = `
-        <div class="thumb">
-          <img src="${article.image}" alt="${article.title}" loading="lazy">
-        </div>
+        const card = document.createElement("a");
 
-        <h3>${article.title}</h3>
-        <p>${article.description}</p>
+        card.className = "post-card";
+        card.href = article.url || "#";
+
+        card.innerHTML = `
+          <div class="thumb">
+            ${
+              article.image
+                ? `<img src="${article.image}" alt="${article.title || "Artikel"}" loading="lazy">`
+                : `<span>IMAGE</span>`
+            }
+          </div>
+
+          <div class="post-content">
+            <h3>${article.title || "Artikel"}</h3>
+            <p>${article.description || ""}</p>
+          </div>
+        `;
+
+        container.appendChild(card);
+
+      });
+
+    })
+    .catch(error => {
+
+      console.error("Related Content Error:", error);
+
+      container.innerHTML = `
+        <p style="color:#777;">
+          Konten artikel tidak dapat dimuat.
+        </p>
       `;
 
-      container.appendChild(card);
     });
 
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Konten belum tersedia.</p>";
-  }
 });
