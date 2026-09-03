@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         src="${article.image || ''}"
         alt="${article.title || 'Artikel'}"
         loading="lazy"
-        style="width:100%; height:40%; display:block;"
+        style="width:100%; height:auto; display:block;"
     >
 </div>
 
