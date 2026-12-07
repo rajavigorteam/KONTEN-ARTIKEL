@@ -1,9 +1,10 @@
 
 {
   "html": [
-    "<div class=\"widget\"><a href=\"https://domain.com/\" title=\"Informasi lengkap\"><img src=\"https://cdn.jsdelivr.net/gh/rajavigorteam/KONTEN-ARTIKEL@main/realted-content/images/ec361fff-b569-431c-877f-fd724b7eab3c.webp\" alt=\"Panduan dan informasi terbaru\" width=\"1900\" height=\"500\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;\"></a></div>",
-
+  
     "<div class=\"widget\"><h2>Search</h2><form class=\"search\"><input type=\"search\" placeholder=\"Cari...\"><button type=\"submit\">Cari</button></form></div>",
+
+    "<div class=\"widget\"><a href=\"https://domain.com/\" title=\"Informasi lengkap\"><img src=\"https://cdn.jsdelivr.net/gh/rajavigorteam/KONTEN-ARTIKEL@main/realted-content/images/ec361fff-b569-431c-877f-fd724b7eab3c.webp\" alt=\"Panduan dan informasi terbaru\" width=\"1900\" height=\"500\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;\"></a></div>",
 
     "<div class=\"widget\"><h2>Categories</h2><ul class=\"category-list\"><li><a href=\"#\">Technology <span>12</span></a></li><li><a href=\"#\">Business <span>8</span></a></li><li><a href=\"#\">Lifestyle <span>15</span></a></li></ul></div>",
 
