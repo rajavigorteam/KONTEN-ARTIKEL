@@ -1,9 +1,7 @@
 
 {
   "html": [
-    
-    "<div class=\"widget\"><img src=\"https://cdn.jsdelivr.net/gh/rajavigorteam/KONTEN-ARTIKEL@main/realted-content/images/rajavigor.webp\" alt=\"RAJAVIGOR\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;\"></div>"
-  ,
+    "<div class=\"widget\"><a href=\"https://domain.com/\" title=\"Informasi lengkap\"><img src=\"https://cdn.jsdelivr.net/gh/rajavigorteam/KONTEN-ARTIKEL@main/realted-content/images/rajavigor.webp\" alt=\"Panduan dan informasi terbaru\" width=\"1900\" height=\"500\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;\"></a></div>",
 
     "<div class=\"widget\"><h2>Search</h2><form class=\"search\"><input type=\"search\" placeholder=\"Cari...\"><button type=\"submit\">Cari</button></form></div>",
 
