@@ -1,45 +1,45 @@
 
-document.addEventListener("DOMContentLoaded", async function () {
+(async function () {
 
-    const sidebar = document.querySelector(".sidebar");
+    async function loadSidebar() {
 
-    if (!sidebar) return;
+        const sidebars = document.querySelectorAll(".sidebar");
 
-    const url =
-        "https://cdn.jsdelivr.net/gh/rajavigorteam/KONTEN-ARTIKEL@main/realted-content/sidebar.json";
+        const url = "https://raw.githubusercontent.com/rajavigorteam/KONTEN-ARTIKEL/main/realted-content/sidebar.json";
 
-    try {
+        try {
 
-        const response = await fetch(url + "?v=" + Date.now(), {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("Gagal mengambil sidebar");
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data.html)) {
-            throw new Error("Format sidebar JSON tidak valid");
-        }
-
-        sidebar.innerHTML = data.html.join("");
-
-        console.log("Sidebar berhasil dimuat:", data.html.length);
-
-        sidebar.querySelectorAll("img").forEach(function (img) {
-
-            img.addEventListener("error", function () {
-                console.error("Gambar gagal dimuat:", img.src);
+            const response = await fetch(url, {
+                cache: "no-store"
             });
 
-        });
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
 
-    } catch (error) {
+            const data = await response.json();
 
-        console.error("Sidebar Error:", error);
+            if (!Array.isArray(data.html)) {
+                throw new Error("JSON tidak valid");
+            }
+
+            sidebars.forEach(function (sidebar) {
+                sidebar.innerHTML = data.html.join("");
+            });
+
+            console.log("SIDEBAR SUCCESS:", data.html.length);
+            console.log("SIDEBAR DATA:", data.html);
+
+        } catch (error) {
+            console.error("SIDEBAR ERROR:", error);
+        }
 
     }
 
-});
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadSidebar);
+    } else {
+        loadSidebar();
+    }
+
+})();
