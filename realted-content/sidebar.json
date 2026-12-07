@@ -8,6 +8,8 @@
 
     "<div class=\"widget\"><h2>Categories</h2><ul class=\"category-list\"><li><a href=\"#\">Technology <span>12</span></a></li><li><a href=\"#\">Business <span>8</span></a></li><li><a href=\"#\">Lifestyle <span>15</span></a></li></ul></div>",
 
+    "<div class=\"widget\"><a href=\"https://domain.com/\" title=\"Informasi lengkap\"><img src=\"https://cdn.jsdelivr.net/gh/rajavigorteam/KONTEN-ARTIKEL@main/realted-content/images/mahjong.webp\" alt=\"Panduan dan informasi terbaru\" width=\"1900\" height=\"500\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;\"></a></div>",
+    
     "<div class=\"widget\"><h2>Recent Posts</h2><a class=\"recent\" href=\"#\"><strong>Artikel Pertama</strong><small>03 Sep 2026</small></a></div>"
   ]
 }
